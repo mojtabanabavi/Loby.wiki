@@ -1,4 +1,3 @@
-## Installation package
 Nuget Package Manager:
 ```shell
 PM> Install-Package Loby
