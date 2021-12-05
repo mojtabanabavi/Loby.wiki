@@ -77,6 +77,25 @@ customMailer.Send(recipients, subject, body);
 await customMailer.SendAsync(recipients, subject, body);
 ```
 
+# Loby.Paginator
+Provides pagination for collections.
+```csharp
+int[] list = new int[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+
+Paginator.PagingResult<int> result = Paginator.ApplyPaging(source: list, page: 2, pageSize: 4);
+
+// paging metadata
+Console.WriteLine(
+	$"current page index: {result.CurrentPage}, " +
+	$"total pages count: {result.TotalPages}, " +
+	$"total items count: {result.TotalItems}");
+
+foreach (var number in result.Items)
+{
+	Console.WriteLine(number);
+}
+```
+
 # Loby.Randomizer
 Represents a pseudo-random data generator, which is an algorithm that produces a sequence of data that meet certain statistical requirements for randomness.
 ```csharp
